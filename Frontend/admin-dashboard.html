@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GEHU Admin Panel</title>
+
+<style>
+/* BACKGROUND */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  background: radial-gradient(circle at top left, #0f172a, #020617);
+  color: white;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 240px;
+  height: 100vh;
+  background: linear-gradient(180deg, #0f172a, #020617);
+  padding: 20px;
+  position: fixed;
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.1);
+}
+
+.sidebar h2 {
+  color: #22d3ee;
+  margin-bottom: 30px;
+}
+
+/* SIDEBAR BUTTONS */
+.sidebar button {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 10px;
+  border: none;
+  background: rgba(255,255,255,0.05);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.sidebar button:hover {
+  background: linear-gradient(90deg, #06b6d4, #3b82f6);
+  transform: translateX(5px);
+  box-shadow: 0 0 10px rgba(59,130,246,0.5);
+}
+
+/* LOGOUT */
+.logout {
+  background: rgba(255,0,0,0.7);
+}
+
+.logout:hover {
+  background: red;
+}
+
+/* MAIN */
+.main-content {
+  margin-left: 260px;
+  padding: 40px;
+  width: 100%;
+}
+
+/* TOPBAR */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* BACK BUTTON */
+.back-btn {
+  background: linear-gradient(90deg, #06b6d4, #3b82f6);
+  padding: 10px 18px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(59,130,246,0.6);
+}
+
+/* SECTION */
+.section { display: none; }
+.section.active { display: block; }
+
+/* CARD STYLE */
+.card {
+  background: rgba(255,255,255,0.05);
+  padding: 25px;
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 20px rgba(0,0,0,0.4);
+  transition: 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px rgba(59,130,246,0.4);
+}
+
+/* FORM */
+.form-row input, .form-row select {
+  padding: 12px;
+  margin: 6px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255,255,255,0.05);
+  color: white;
+}
+
+/* DROPDOWN */
+select {
+  appearance: none;
+  background: rgba(255,255,255,0.05) url("data:image/svg+xml;utf8,<svg fill='white' height='20' viewBox='0 0 20 20'><polygon points='5,7 10,12 15,7'/></svg>") no-repeat right 10px center;
+  background-size: 12px;
+}
+
+/* TABLE */
+table {
+  width: 100%;
+  margin-top: 25px;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+th {
+  background: rgba(59,130,246,0.2);
+}
+
+th, td {
+  padding: 12px;
+  border: 1px solid rgba(255,255,255,0.1);
+  text-align: center;
+}
+
+tr:hover {
+  background: rgba(59,130,246,0.1);
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <h2>GEHU Admin</h2>
+  <button onclick="showDashboard()">Dashboard</button>
+  <button onclick="showStudents()">Manage Students</button>
+  <button onclick="showAttendance()">Attendance</button>
+  <button onclick="logout()" class="logout">Logout</button>
+</div>
+
+<!-- MAIN -->
+<div class="main-content">
+
+<div class="topbar">
+  <h1>Admin Panel ⚙</h1>
+  <a href="../Frontend/index.html" class="back-btn">🏠 Back to Website</a>
+</div>
+
+<!-- DASHBOARD -->
+<section id="dashboardSection" class="section active">
+  <h3>Total Students: <span id="totalStudents">0</span></h3>
+</section>
+
+<!-- STUDENTS -->
+<section id="studentsSection" class="section">
+  <h2>Manage Students</h2>
+
+  <div class="form-row">
+    <input id="id" placeholder="Student ID">
+    <input id="password" placeholder="Password">
+    <input id="name" placeholder="Full Name">
+
+    <!-- DROPDOWN COURSE -->
+    <select id="course">
+      <option value="">Select Course</option>
+      <option value="BCA">BCA</option>
+      <option value="BBA">BBA</option>
+      <option value="B.Tech">B.Tech</option>
+      <option value="MBA">MBA</option>
+    </select>
+
+    <input id="year" placeholder="Year">
+
+    <button onclick="addStudent()">Add Student</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th><th>Name</th><th>Course</th><th>Year</th><th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="studentTable"></tbody>
+  </table>
+</section>
+
+<!-- ATTENDANCE -->
+<section id="attendanceSection" class="section">
+  <h2>Attendance</h2>
+
+  <div class="form-row">
+    <input id="attStudentId" placeholder="Student ID">
+    <input type="date" id="attDate">
+    <select id="attStatus">
+      <option>Present</option>
+      <option>Absent</option>
+    </select>
+    <button onclick="markAttendance()">Submit</button>
+  </div>
+
+  <h3 id="percentage"></h3>
+
+  <table id="attendanceTable">
+    <thead>
+      <tr><th>Date</th><th>Status</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</section>
+
+</div>
+
+<script>
+const API = "http://127.0.0.1:5000/api";
+
+/* AUTH */
+if (localStorage.getItem("role") !== "admin") {
+  window.location.href = "login.html";
+}
+
+/* SECTION SWITCH */
+function hideAll() {
+  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+}
+
+function showDashboard() {
+  hideAll();
+  dashboardSection.classList.add("active");
+}
+
+function showStudents() {
+  hideAll();
+  studentsSection.classList.add("active");
+  loadStudents();
+}
+
+function showAttendance() {
+  hideAll();
+  attendanceSection.classList.add("active");
+}
+
+/* LOAD STUDENTS */
+async function loadStudents() {
+  const res = await fetch(`${API}/students`);
+  const data = await res.json();
+
+  totalStudents.innerText = data.length;
+
+  studentTable.innerHTML = "";
+
+  data.forEach(s => {
+    studentTable.innerHTML += `
+      <tr>
+        <td>${s.id}</td>
+        <td>${s.name}</td>
+        <td>${s.course}</td>
+        <td>${s.year}</td>
+        <td>
+          <button onclick="deleteStudent('${s.id}')">Delete</button>
+          <button onclick="viewAttendance('${s.id}')">View</button>
+        </td>
+      </tr>
+    `;
+  });
+}
+
+/* ADD STUDENT */
+async function addStudent() {
+  const student = {
+    id: id.value,
+    password: password.value,
+    name: name.value,
+    course: course.value,
+    year: year.value
+  };
+
+  await fetch(`${API}/students`, {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify(student)
+  });
+
+  alert("Student Added ✅");
+  loadStudents();
+}
+
+/* DELETE */
+async function deleteStudent(id) {
+  await fetch(`${API}/students/${id}`, { method: "DELETE" });
+  loadStudents();
+}
+
+/* MARK ATTENDANCE */
+async function markAttendance() {
+  await fetch(`${API}/attendance`, {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({
+      studentId: attStudentId.value,
+      date: attDate.value,
+      status: attStatus.value
+    })
+  });
+
+  alert("Attendance Marked ✅");
+}
+
+/* VIEW ATTENDANCE */
+async function viewAttendance(id) {
+  showAttendance();
+
+  const res = await fetch(`${API}/attendance/${id}`);
+  const data = await res.json();
+
+  const tbody = document.querySelector("#attendanceTable tbody");
+  tbody.innerHTML = "";
+
+  let present = 0;
+
+  data.forEach(a => {
+    tbody.innerHTML += `<tr><td>${a.date}</td><td>${a.status}</td></tr>`;
+    if (a.status === "Present") present++;
+  });
+
+  let percent = data.length ? ((present / data.length)*100).toFixed(1) : 0;
+  percentage.innerText = "Attendance: " + percent + "%";
+}
+
+/* LOGOUT */
+function logout() {
+  localStorage.removeItem("role");
+  window.location.href = "login.html";
+}
+
+loadStudents();
+</script>
+
+</body>
+</html>

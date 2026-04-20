@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GEHU Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="top-nav">
+  <div class="nav-logo">
+    <img src="gehu.png" alt="GEHU Logo">
+  </div>
+
+  <nav class="nav-links">
+    <a href="#hero-section">Home</a>
+    <a href="#departments-section">Departments</a>
+    <a href="#faculty-section">Project Member</a>
+    <a href="#admissions-section">Admissions</a>
+    <a href="#contact-section">Contact</a>
+  </nav>
+
+  <button id="studentBtn">Student Login</button>
+
+  <div class="login-panel" id="loginPanel">
+    <h3>Student / Faculty Login</h3>
+    <input id="campusId" placeholder="Campus ID">
+    <input id="password" type="password" placeholder="Password">
+    <button id="homeLoginBtn">Login</button>
+    <small>New Student? Register Later</small>
+  </div>
+</header>
+
+<main class="main-content">
+
+<!-- HERO -->
+<section id="hero-section" class="hero-section">
+  <div class="hero-left">
+    <span class="hero-tag">🎓 Graphic Era Hill University</span>
+    <h1>Inspire. Innovate. Impact.</h1>
+    <p>Empowering tomorrow’s leaders through quality education, research, and innovation.</p>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-image"></div>
+    <div class="hero-badge">Learn with Passion</div>
+  </div>
+</section>
+<!--SPOTIFY-->
+<section class="music-section">
+  <div class="music-card">
+    <h3>🎧 Student Lounge</h3>
+    <p>Relax. Focus. Enjoy HiiCROW playlists.</p>
+
+    <iframe 
+      src="https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M"
+      width="100%" 
+      height="152" 
+      frameborder="0"
+      allow="encrypted-media">
+    </iframe>
+  </div>
+</section>
+<!-- NEW: STATS -->
+<section class="stats-section">
+  <div class="grid-cards">
+  <div class="card"><h3>15,000+</h3><p>Students</p></div>
+  <div class="card"><h3>500+</h3><p>Faculty</p></div>
+  <div class="card"><h3>200+</h3><p>Recruiters</p></div>
+  <div class="card"><h3>95%</h3><p>Placement Rate</p></div>
+  </div>
+</section>
+
+<!-- DEPARTMENTS -->
+<section id="departments-section" class="departments-section">
+  <h2 class="section-title">OUR ACADEMIC DEPARTMENTS</h2>
+
+  <div class="grid-cards">
+    <div class="card"><h4>Computer Science</h4></div>
+    <div class="card"><h4>Business Administration</h4></div>
+    <div class="card"><h4>Mechanical Engineering</h4></div>
+    <div class="card"><h4>Biotechnology</h4></div>
+    <div class="card"><h4>Architecture</h4></div>
+    <div class="card"><h4>Pharmacy</h4></div>
+  </div>
+</section>
+
+<!-- NEW: COURSES -->
+<section class="courses-section">
+  <h2 class="section-title">COURSES OFFERED</h2>
+  <div class="grid-cards">
+    <div class="card"><h4>B.Tech</h4><p>AI, ML, Data Science</p></div>
+    <div class="card"><h4>MBA</h4><p>Finance, HR</p></div>
+    <div class="card"><h4>BCA</h4><p>AI,Software Development</p></div>
+    <div class="card"><h4>BBA</h4><p>Business Management</p></div>
+  </div>
+</section>
+
+<!-- PROJECT MEMBER -->
+<section id="faculty-section" class="faculty-section">
+  <h2 class="section-title">PROJECT MEMBER</h2>
+
+  <div class="faculty-grid">
+    <div class="faculty-card">
+      <img src="neeraj.jpg">
+      <h4>Hiicrow</h4>
+      <p>Frontend</p>
+    </div>
+    <div class="faculty-card">
+      <img src="gaurav.jpg">
+      <h4>Garry</h4>
+      <p>Frontend</p>
+    </div>
+    <div class="faculty-card">
+      <img src="rakshit.jpg">
+      <h4>Rakshit</h4>
+      <p>Backend</p>
+    </div>
+    <div class="faculty-card">
+      <img src="deepak.jpg">
+      <h4>Deepak</h4>
+      <p>Backend</p>
+    </div>
+  </div>
+</section>
+
+<!-- PLACEMENTS -->
+<section class="placements-section">
+  <h2 class="section-title">PLACEMENTS</h2>
+  <div class="grid-cards">
+    <div class="card"><h3>₹25 LPA</h3><p>Highest Package</p></div>
+    <div class="card"><h3>Top Companies</h3><p>Amazon, Google, Infosys</p></div>
+    <div class="card"><h3>Internships</h3><p>From 2nd Year</p></div>
+  </div>
+</section>
+
+<!--  CAMPUS LIFE -->
+<section class="campus-section">
+  <h2 class="section-title">CAMPUS LIFE</h2>
+  <div class="grid-cards">
+    <div class="card"><h4>Hostel</h4></div>
+    <div class="card"><h4>Sports Complex</h4></div>
+    <div class="card"><h4>Clubs & Events</h4></div>
+    <div class="card"><h4>Modern Labs</h4></div>
+  </div>
+</section>
+
+<!-- ADMISSIONS -->
+<section id="admissions-section" class="admissions-section">
+  <h2 class="section-title">ADMISSIONS OPEN</h2>
+  <p>Apply now for the 2026 academic session. Scholarships available!</p>
+  <button onclick="location.href='apply.html'">Apply Now</button>
+</section>
+<!--how it works-->
+<section class="workflow-section">
+  <h2 class="workflow-title">STUDENT JOURNEY<br></h2>
+
+  <div class="workflow-cards">
+
+    <div class="workflow-card">
+      <div class="workflow-step">01</div>
+      <h4>Apply for Admission</h4>
+      <p>Submit your online application with required academic details and documents.</p>
+    </div>
+
+    <div class="workflow-card">
+      <div class="workflow-step">02</div>
+      <h4>Verification & Enrollment</h4>
+      <p>Our admission team verifies your application and confirms your enrollment.</p>
+    </div>
+
+    <div class="workflow-card">
+      <div class="workflow-step">03</div>
+      <h4>Begin Your Journey</h4>
+      <p>Attend orientation, explore campus life, and start your academic career.</p>
+    </div>
+
+  </div>
+</section>
+<!-- NEWS -->
+<section class="news-section">
+  <h2 class="section-title">LATEST NEWS & EVENTS</h2>
+
+  <div class="news-grid">
+    <div class="news-card">
+      <h4>Graph Fest 2026</h4>
+      <img src="graf.jpg">
+      <p> Talwinder is here at 17-04-26</p>
+    </div>
+    <div class="news-card">
+      <h4>Convocation</h4>
+      <img src="cer.jpg">
+      <p>Graduation ceremony May 12</p>
+    </div>
+    <div class="news-card">
+      <h4>Sports Day</h4>
+      <img src="sport.jpg">
+      <p>Annual sports competition</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section">
+  <h2 class="section-title">ABOUT GEHU</h2>
+  <p>Graphic Era Hill University is committed to excellence in education and research.</p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact-section" class="contact-section">
+  <h2 class="section-title">CONTACT US</h2>
+  <p>Email: info@gehu.ac.in</p>
+  <p>Phone: +91 XXXXX XXXXX</p>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-content">
+    <p>© 2026 Graphic Era Hill University</p>
+    <p>Developed with ❤️ by Hiicrow</p>
+  </div>
+</footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Dashboard - GEHU</title>
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      font-family: 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at top left, #0f172a, #020617);
+      color: white;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 240px;
+      height: 100vh;
+      background: linear-gradient(180deg, #0f172a, #020617);
+      padding: 20px;
+      position: fixed;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 25px rgba(0,255,255,0.1);
+    }
+
+    .sidebar h2 {
+      margin-bottom: 30px;
+      color: #22d3ee;
+    }
+
+    .sidebar a {
+      color: white;
+      padding: 12px;
+      margin: 6px 0;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .sidebar a:hover {
+      background: linear-gradient(90deg, #06b6d4, #3b82f6);
+      transform: translateX(5px);
+    }
+
+    .logout {
+      margin-top: auto;
+      background: red;
+      padding: 10px;
+      text-align: center;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .main-content {
+      margin-left: 240px;
+      padding: 40px;
+      width: 100%;
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* DASHBOARD CARDS */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .dashboard-card {
+      background: rgba(255,255,255,0.05);
+      padding: 25px;
+      border-radius: 16px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      transition: 0.3s;
+    }
+
+    .dashboard-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 20px rgba(59,130,246,0.4);
+    }
+
+    /* COURSES */
+    .courses-container {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .course-card {
+      background: rgba(255,255,255,0.05);
+      padding: 20px;
+      border-radius: 16px;
+      width: 240px;
+      transition: 0.3s;
+    }
+
+    .course-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 20px rgba(59,130,246,0.4);
+    }
+
+    /* TABLE */
+    table {
+      margin-top: 20px;
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 10px;
+      border: 1px solid rgba(255,255,255,0.1);
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+  <h2>GEHU Student</h2>
+
+  <a onclick="showSection('dashboard')">🏠 Dashboard</a>
+  <a onclick="showSection('courses')">📚 My Courses</a>
+  <a onclick="showSection('assignments')">📝 Assignments</a>
+  <a onclick="showSection('attendance')">📊 Attendance</a>
+  <a onclick="showSection('results')">🏆 Results</a>
+
+  <div class="logout" onclick="logout()">Logout</div>
+</div>
+
+<div class="main-content">
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="section active">
+  <h1>Welcome Student 🎓</h1>
+
+  <div class="card-grid">
+    <div class="dashboard-card">Total Courses<br><strong>--</strong></div>
+    <div class="dashboard-card">Assignments Due<br><strong>2</strong></div>
+    <div class="dashboard-card">Attendance<br><strong id="attPercent">--%</strong></div>
+    <div class="dashboard-card">CGPA<br><strong>8.4</strong></div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses" class="section">
+  <h2>My Courses</h2>
+  <div id="coursesContainer" class="courses-container"></div>
+</section>
+
+<!-- ASSIGNMENTS -->
+<section id="assignments" class="section">
+  <h2>Assignments</h2>
+  <p>No assignments yet.</p>
+</section>
+
+<!-- ATTENDANCE -->
+<section id="attendance" class="section">
+  <h2>Attendance</h2>
+
+  <table id="attendanceTable">
+    <thead>
+      <tr><th>Date</th><th>Status</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</section>
+
+<!-- RESULTS -->
+<section id="results" class="section">
+  <h2>Results</h2>
+  <p>No results yet.</p>
+</section>
+
+</div>
+
+<script>
+
+/* SUBJECT MAP */
+const SUBJECTS = {
+  "BCA": ["Programming in C", "DBMS", "Mathematics"],
+  "BBA": ["Marketing", "Finance", "HR"],
+  "B.Tech": ["Physics", "Mathematics", "Programming"],
+  "MBA": ["Management", "Finance", "Business"]
+};
+
+const API = "http://127.0.0.1:5000/api";
+
+/* NAVIGATION */
+function showSection(sectionId) {
+  document.querySelectorAll(".section").forEach(sec => sec.classList.remove("active"));
+  document.getElementById(sectionId).classList.add("active");
+}
+
+/* AUTH */
+if (localStorage.getItem("role") !== "student") {
+  window.location.href = "login.html";
+}
+
+function logout() {
+  localStorage.clear();
+  window.location.href = "login.html";
+}
+
+/* LOAD COURSES */
+async function loadCourses() {
+  try {
+    const userId = localStorage.getItem("userId");
+
+    const res = await fetch(`${API}/student/${userId}`);
+    const student = await res.json();
+
+    const course = student.course;
+    const subjects = SUBJECTS[course] || [];
+
+    const container = document.getElementById("coursesContainer");
+    container.innerHTML = "";
+
+    const card = document.createElement("div");
+    card.className = "course-card";
+
+    let list = "";
+    subjects.forEach(sub => {
+      list += `<li>${sub}</li>`;
+    });
+
+    card.innerHTML = `
+      <h3>${course}</h3>
+      <ul>${list}</ul>
+    `;
+
+    container.appendChild(card);
+
+  } catch (err) {
+    console.log("Course load error", err);
+  }
+}
+
+/* LOAD ATTENDANCE */
+async function loadAttendance() {
+  let data = [];
+
+  try {
+    const res = await fetch(`${API}/attendance/${localStorage.getItem("userId")}`);
+    data = await res.json();
+  } catch {
+    data = [
+      { date: "2026-04-10", status: "Present" },
+      { date: "2026-04-11", status: "Absent" },
+      { date: "2026-04-12", status: "Present" }
+    ];
+  }
+
+  const tableBody = document.querySelector("#attendanceTable tbody");
+  tableBody.innerHTML = "";
+
+  let present = 0;
+
+  data.forEach(a => {
+    tableBody.innerHTML += `<tr><td>${a.date}</td><td>${a.status}</td></tr>`;
+    if (a.status.toLowerCase() === "present") present++;
+  });
+
+  let percent = data.length ? ((present / data.length) * 100).toFixed(1) : 0;
+
+  const el = document.getElementById("attPercent");
+  el.innerText = percent + "%";
+
+  el.style.color = percent < 75 ? "red" : "lightgreen";
+}
+
+/* INIT */
+loadCourses();
+loadAttendance();
+
+</script>
+
+</body>
+</html>
